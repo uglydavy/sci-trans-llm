@@ -1,0 +1,9 @@
+glossary:
+  - source: "3D mesh"
+    target: "maille 3D"
+  - source: "adaptive"
+    target: "adaptatif"
+  - source: "feature preservation"
+    target: "préservation des caractéristiques"
+  - source: "Keywords"
+    target: "Mots-clés"

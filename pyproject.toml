@@ -1,0 +1,28 @@
+[project]
+name = "SciTrans-LM"
+version = "0.1.0"
+description = "A document-level translation pipeline that preserves layout, formulas, tables and formatting using advanced ingestion, classification, translation and rendering modules."
+authors = [
+    { name = "Tchienkoua Franck-Davy", email = "aknk.v@pm.me" },
+]
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    # Core PDF and DOCX handling
+    "pymupdf>=1.23,<1.26",  # PDF extraction and rendering
+    "pdfminer.six>=20221105,<20260000",  # fallback PDF parser
+    "docx2pdf>=0.1.8",  # convert DOCX to PDF via Word/LibreOffice
+    "PyYAML>=6.0",  # for glossary and configuration files
+    "rich>=13.5",  # pretty CLI output
+    # Optional back‑ends
+    "beautifulsoup4>=4.12.0",  # HTML ingestion
+    "lxml>=4.9.0",  # HTML parsing
+    "pytesseract>=0.3.10",  # OCR (requires tesseract executable)
+    "Pillow>=10.0.0",  # image support for OCR
+    # Evaluation metrics
+    "sacrebleu>=2.3.1",  # BLEU score
+    "unbabel-comet==2.0.2",  # COMET model for translation quality
+]
+
+[tool.setuptools.package-data]
+"scitrans_lm" = ["data/glossary/*.yml"]
